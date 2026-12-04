@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261126">
+<link rel="stylesheet" href="style.css?v=20261204">
 </head>
 <body>
 
@@ -18,12 +18,13 @@
   <div class="nav-in">
     <a class="logo" href="#top"><span class="logo-main">ANTIGON</span><span class="logo-sub">KNIGHT ONLINE MOBILE</span></a>
     <nav class="menu" id="menu">
+      <a href="#takvim">Takvim</a>
+      <a href="#rehber">Rehber</a>
       <a href="#haberler">Haberler</a>
       <a href="#siralama">Sıralama</a>
       <a href="#siniflar">Sınıflar</a>
       <a href="#duyurular">Duyurular</a>
       <a href="#yayincilar">Yayıncılar</a>
-      <a href="#galeri">Galeri</a>
     </nav>
     <div class="auth" id="auth"></div>
     <a class="btn-green" href="#indir">⬇ OYUNU İNDİR</a>
@@ -44,6 +45,31 @@
     </div>
   </div>
   <div class="ticker"><div class="ticker-track" id="ticker"></div></div>
+</section>
+
+<!-- 2026-12-04 portal: kayan afişler + hızlı erişim (ronarkmobile / komobilpvp benzeri) -->
+<section class="bn-wrap" id="afis">
+  <div class="bn" id="bn">
+    <div class="bn-track" id="bn-track">
+      <div class="bn-s" style="--bg:url(images/slayt/s1.jpg)"><div class="bn-t"><span class="bn-k">PARA YOK · FARM YOK</span><h3>HER ŞEY <em>ÜCRETSİZ</em></h3><p>+8 itemler Moradon'daki NPC'lerden bedava. Level kasma, eşya kasma yok; gir ve PK'nın keyfini çıkar.</p><a class="btn-gold bn-b" data-act="reg">Hemen Kayıt Ol</a></div></div>
+      <div class="bn-s" style="--bg:url(images/slayt/s2.jpg)"><div class="bn-t"><span class="bn-k">HER GÜN</span><h3>BDW · JURAID · <em>FT</em> · BIFROST</h3><p>Günde 10'dan fazla otomatik etkinlik. Saatleri ve sıradaki etkinliğin geri sayımını takvimden takip et.</p><a class="btn-gold bn-b" href="#takvim">Etkinlik Takvimi</a></div></div>
+      <div class="bn-s" style="--bg:url(images/slayt/s3.jpg)"><div class="bn-t"><span class="bn-k">RONARK LAND</span><h3>KRAL OL, <em>TACI TAK</em></h3><p>Haftalık CZ sıralamasında ulusunun 1.'si bir hafta Kral olur: taç, Kral pelerini ve Kral paneli senin.</p><a class="btn-gold bn-b" href="#siralama">Sıralamaya Bak</a></div></div>
+      <div class="bn-s" style="--bg:url(images/slayt/s5.jpg)"><div class="bn-t"><span class="bn-k">ARKADAŞINI GETİR</span><h3>İKİNİZE DE <em>KC</em></h3><p>Kayıtta arkadaşının referans kodunu yaz, ikiniz de Knight Cash kazanın. PUS'ta harca.</p><a class="btn-gold bn-b" data-act="reg">Kayıt Ol</a></div></div>
+    </div>
+    <button class="bn-a l" id="bn-prev" aria-label="Önceki">‹</button>
+    <button class="bn-a r" id="bn-next" aria-label="Sonraki">›</button>
+    <div class="bn-dots" id="bn-dots"></div>
+  </div>
+  <nav class="qk" aria-label="Hızlı erişim">
+    <a href="#takvim"><i>🗓</i>Etkinlik Takvimi</a>
+    <a href="#rehber" data-tab="drop"><i>🔎</i>Drop Arama</a>
+    <a href="#rehber" data-tab="boss"><i>🐉</i>Bosslar</a>
+    <a href="#rehber" data-tab="upg"><i>⚒</i>Upgrade Oranları</a>
+    <a href="#rehber" data-tab="bas"><i>📖</i>Başlangıç Rehberi</a>
+    <a href="#siralama"><i>🏆</i>Sıralama</a>
+    <a href="#profil/epin" data-act="kc"><i>💎</i>KC Yükle</a>
+    <a href="#indir"><i>⬇</i>Oyunu İndir</a>
+  </nav>
 </section>
 
 <section class="sec profile" id="profil" hidden>
@@ -171,6 +197,86 @@
     <div class="news" id="news"></div>
   </section>
 
+  <section class="sec" id="takvim">
+    <div class="sec-head"><span class="num">★</span><span class="line"></span></div>
+    <h2>Etkinlik Takvimi</h2>
+    <p class="sub">Türkiye saatiyle. Etkinlikler sunucuda kendiliğinden başlar; oyunda sağ üstteki kum saatinden de bakabilirsin.</p>
+    <div class="ev-next card" id="ev-next"></div>
+    <div class="ev-grid" id="ev-grid"></div>
+  </section>
+
+  <section class="sec" id="rehber">
+    <div class="sec-head"><span class="num">★</span><span class="line"></span></div>
+    <h2>Oyun Rehberi</h2>
+    <p class="sub">Drop listeleri, boss bilgileri, upgrade oranları ve yeni başlayanlar için ipuçları.</p>
+    <div class="tabs rh-tabs" id="rh-tabs"><button data-t="drop" class="on">🔎 Drop Arama</button><button data-t="boss">🐉 Bosslar</button><button data-t="upg">⚒ Upgrade</button><button data-t="bas">📖 Başlangıç</button></div>
+    <div class="rh-pane" data-t="drop">
+      <div class="st-bar"><input type="search" id="dr-q" placeholder="Eşya ya da canavar adı yaz (ör. Krowaz, Gold bar, Lobo, Dark Mare)" autocomplete="off"></div>
+      <p class="st-count" id="dr-count">Drop listesi yükleniyor…</p>
+      <div class="dr-list" id="dr-list"></div>
+    </div>
+    <div class="rh-pane" data-t="boss" hidden>
+      <div class="st-chips" id="bs-maps"></div>
+      <div class="bs-grid" id="bs-grid"></div>
+      <p class="note bs-note">Her boss öldürene ayrıca 500 NP verir. Ronark Land anıtı kesilince ölü CZ boss'ları hemen doğar. Chaos Stone her saat CZ Bowl'da çıkar, kırılınca rastgele bir CZ boss'u çağırır.</p>
+    </div>
+    <div class="rh-pane" data-t="upg" hidden>
+      <div class="upg-grid">
+        <div class="card table-card"><div class="tc-head"><span class="tc-ico">⚒</span><h3>Holy Anvil (Blessed Upgrade Scroll)</h3></div>
+          <table class="upg"><thead><tr><th>Basma</th><th>Low</th><th>Middle</th><th>High / Unique</th></tr></thead><tbody id="upg-body"></tbody></table>
+          <p class="note upg-n">Başarısız basmada eşya yanar. Her sınıf eşya her seviyede Blessed Upgrade Scroll (BUS) ile basılır.</p></div>
+        <div class="card table-card"><div class="tc-head"><span class="tc-ico">✦</span><h3>Rebirth</h3></div>
+          <table class="upg"><thead><tr><th>Normal</th><th>Rebirth Scroll ile</th></tr></thead><tbody>
+            <tr><td>+7</td><td class="g">Rebirth +1</td></tr><tr><td>+8</td><td class="g">Rebirth +5</td></tr><tr><td>+9</td><td class="g">Rebirth +11</td></tr><tr><td>+10</td><td class="g">Rebirth +21</td></tr></tbody></table>
+          <p class="note upg-n">Rebirth Item Strengthen Scroll ile her basma <b>%40</b>, Tears of Karivdis ile <b>%50</b>. Rebirth seviyesi başına silah +3 saldırı, zırh yaklaşık +2 savunma. Sadece High Class ve Unique eşyalar.</p></div>
+        <div class="card table-card"><div class="tc-head"><span class="tc-ico">💍</span><h3>Takılar (Accessory Compound)</h3></div>
+          <table class="upg"><thead><tr><th>Basma</th><th>Normal takı</th><th>Unique takı</th></tr></thead><tbody>
+            <tr><td>+1 … +8</td><td class="g">%100</td><td>+1 %100</td></tr><tr><td>+9</td><td>%75</td><td>+2 %75</td></tr><tr><td>+10</td><td>%50</td><td>+3 %50</td></tr></tbody></table>
+          <p class="note upg-n">Takılar yalnız Accessory Compound Scroll ile basılır.</p></div>
+      </div>
+    </div>
+    <div class="rh-pane" data-t="bas" hidden>
+      <div class="bas-grid">
+        <div class="card bas"><b>1</b><h3>Kayıt ol, indir</h3><p>Sitede hesabını aç (referans kodu varsa yaz), iOS ya da Android'den oyunu indir ve aynı hesapla gir. Karakterin <b>83. seviyeden</b> başlar.</p></div>
+        <div class="card bas"><b>2</b><h3>Ücretsiz eşyanı al</h3><p>Moradon'daki ücretsiz eşya NPC'lerinden sınıfına uygun <b>silah, zırh ve takıları</b> bedava al. Para harcamadan savaşa hazırsın.</p></div>
+        <div class="card bas"><b>3</b><h3>Genie ile farm</h3><p>Genie'yi aç, canavarları o kessin. Oyundan çıksan bile <b>çevrimdışı Genie</b> günde 8 saate kadar farm yapmaya devam eder.</p></div>
+        <div class="card bas"><b>4</b><h3>Ronark Land'e (CZ) gir</h3><p>Karşı ulusla savaş, NP topla. CZ görevleri, Draki görevi, saatlik ve haftalık sıralama ödülleri seni bekliyor.</p></div>
+        <div class="card bas"><b>5</b><h3>Rebirth atla</h3><p>83'te EXP barın dolunca Moradon'daki <b>Hermes</b>'ten Rebirth bas: 83/1'den 83/15'e kadar, her seviyede +3 ekstra stat. Ezra'nın malzeme görevleri barı hızlı doldurur.</p></div>
+        <div class="card bas"><b>6</b><h3>Etkinliklere katıl</h3><p>BDW, Juraid, Forgotten Temple, Bifrost, Death Race ve Pazar 1v1 turnuvası. Saatler yukarıdaki takvimde.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="neden">
+    <div class="sec-head"><span class="num">★</span><span class="line"></span></div>
+    <h2>Neden ANTIGON?</h2>
+    <p class="sub">Para harcamadan, emek vermeden PK atabileceğin Knight Online.</p>
+    <div class="why">
+      <div class="card"><i>🎁</i><h3>Her şey ücretsiz</h3><p>+8 eşyalar NPC'den bedava, karakter 83'ten başlar. Aylarca farm yok.</p></div>
+      <div class="card"><i>🛡</i><h3>Hile koruması</h3><p>Sunucu tarafı hız, hasar, iksir ve pazar kontrolleri; GameGuardian tespiti.</p></div>
+      <div class="card"><i>🔒</i><h3>Eşya kilidi</h3><p>Sitedeki 6 haneli PIN ile eşyalarını kilitle, hesabın ele geçse bile eşyan gitmez.</p></div>
+      <div class="card"><i>🤖</i><h3>Çevrimdışı Genie</h3><p>Oyundan çıksan da karakterin farm yapmaya devam eder.</p></div>
+      <div class="card"><i>👑</i><h3>Kral ve NP heykelleri</h3><p>Haftalık Kral, NP sıralamasının ilk 3'üne Moradon'da heykel, ilk 5 klana bayrak.</p></div>
+      <div class="card"><i>🎙</i><h3>Parti sesli sohbet</h3><p>Partinle oyun içinden sesli konuş, ayrı uygulamaya gerek yok.</p></div>
+      <div class="card"><i>🏪</i><h3>Pazar ve banka</h3><p>KO pazarı (Noah ve KC ile), kişisel ve klan bankası.</p></div>
+      <div class="card"><i>📱</i><h3>Mobil için</h3><p>Dokunmatik kontroller, düzenlenebilir butonlar, düşük donanımda otomatik grafik ayarı.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="sss">
+    <div class="sec-head"><span class="num">★</span><span class="line"></span></div>
+    <h2>Sık Sorulan Sorular</h2>
+    <p class="sub">Aklına takılan bir şey varsa önce buraya bak.</p>
+    <div class="faq">
+      <details class="card"><summary>Oyun gerçekten ücretsiz mi?</summary><p>Evet. İndirmek, oynamak ve +8 eşyaları almak ücretsiz. Knight Cash (KC) yalnızca PUS'taki isteğe bağlı eşyalar içindir ve oyunda da kazanılır (CZ sıralaması, etkinlikler, referans).</p></details>
+      <details class="card"><summary>iPhone'a nasıl kurarım?</summary><p>App Store'dan <b>TestFlight</b>'ı indir, sonra bu sitedeki iOS düğmesine dokunup "Kabul Et" ve "Yükle" de.</p></details>
+      <details class="card"><summary>Android'de "Paket geçersiz" diyor.</summary><p>Dosya eksik inmiştir. Sil, Wi-Fi'de Chrome ile tekrar indir. Ayrıntılı adımlar "Hemen İndir" bölümündeki Android kurulum rehberinde.</p></details>
+      <details class="card"><summary>Şifremi unuttum, ne yapmalıyım?</summary><p>Giriş penceresindeki "Şifremi unuttum"a bas, kullanıcı adını ve hesabındaki e-postayı yaz; e-postana sıfırlama bağlantısı gelir.</p></details>
+      <details class="card"><summary>Oyunu silersem karakterim gider mi?</summary><p>Hayır. Hesabın ve karakterlerin sunucuda saklanır; tekrar kurup aynı hesapla girmen yeterli.</p></details>
+      <details class="card"><summary>Hile yapan birini nasıl bildiririm?</summary><p>WhatsApp topluluğumuzdan oyuncu adını ve varsa ekran görüntüsünü GM'lere ilet.</p></details>
+    </div>
+  </section>
+
   <section class="sec" id="siralama">
     <div class="sec-head"><span class="num">02</span><span class="line"></span></div>
     <h2>Sıralamalar</h2>
@@ -224,17 +330,10 @@
     <p class="st-apply">İçerik üreticisi misin? <a id="st-apply" target="_blank" rel="noopener">Yayıncı programına başvur →</a></p>
   </section>
 
-  <section class="sec" id="galeri">
-    <div class="sec-head"><span class="num">06</span><span class="line"></span></div>
-    <h2>Oyun Galerisi</h2>
-    <p class="sub">Oyun içi görüntüler</p>
-    <div class="gallery" id="gallery"></div>
-  </section>
-
   <section class="sec" id="indir">
     <div class="card download">
       <div>
-        <div class="sec-head"><span class="num">07</span><span class="line"></span></div>
+        <div class="sec-head"><span class="num">06</span><span class="line"></span></div>
         <h2>Hemen İndir</h2>
         <p class="sub">ANTIGON'u indir ve efsanevi maceraya katıl. Ücretsiz oyna!</p>
         <div class="dl">
@@ -272,7 +371,7 @@
 <footer class="footer">
   <div class="foot-in">
     <div><span class="logo-main">ANTIGON</span><p>Knight Online Mobile özel sunucusu.</p></div>
-    <div class="foot-links"><a href="#haberler">Haberler</a><a href="#siralama">Sıralama</a><a href="#yayincilar">Yayıncılar</a><a href="#galeri">Galeri</a><a href="#indir">İndir</a><a data-link="whatsappUrl">WhatsApp</a><a data-link="instagramUrl">Instagram</a></div>
+    <div class="foot-links"><a href="#haberler">Haberler</a><a href="#siralama">Sıralama</a><a href="#yayincilar">Yayıncılar</a><a href="#indir">İndir</a><a data-link="whatsappUrl">WhatsApp</a><a data-link="instagramUrl">Instagram</a></div>
   </div>
   <p class="copy">© <span id="year"></span> ANTIGON. Knight Online, ilgili hak sahiplerinin tescilli markasıdır.</p>
 </footer>
@@ -335,8 +434,8 @@
     </form>
     <form id="reg-form" class="form" hidden>
       <input id="r-user" placeholder="Kullanıcı adı (3-16, a-z 0-9 _)" autocomplete="username" maxlength="16" required>
-      <input id="r-email" type="email" placeholder="E-posta (doğrulama kodu buraya gelir)" autocomplete="email" maxlength="80" required>
-      <div class="code-row"><input id="r-code" placeholder="E-posta doğrulama kodu (6 hane)" inputmode="numeric" autocomplete="one-time-code" maxlength="6"><button class="btn-line" type="button" id="r-sendcode">Kod Gönder</button></div>
+      <div class="code-row"><input id="r-email" type="email" placeholder="E-posta adresin" autocomplete="email" maxlength="80" required><button class="btn-line" type="button" id="r-sendcode">Kod Gönder</button></div>
+      <input id="r-code" placeholder="Mailine gelen 6 haneli kod" inputmode="numeric" autocomplete="one-time-code" maxlength="6">
       <input id="r-pass" type="password" placeholder="Şifre (en az 4)" autocomplete="new-password" minlength="4" required>
       <input id="r-pass2" type="password" placeholder="Şifre (tekrar)" autocomplete="new-password" minlength="4" required>
       <input id="r-ref" placeholder="Referans kodu (isteğe bağlı, ikinize de 250 KC)" autocomplete="off" maxlength="6">
@@ -356,7 +455,9 @@
   </div>
 </div>
 
+<a class="wa-fab" data-link="whatsappUrl" aria-label="WhatsApp destek">💬<span>Destek</span></a>
 <script src="config.js?v=20261106"></script>
-<script src="app.js?v=20261126"></script>
+<script src="app.js?v=20261127"></script>
+<script src="portal.js?v=20261204"></script>
 </body>
 </html>

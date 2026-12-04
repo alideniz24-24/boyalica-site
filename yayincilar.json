@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Yayıncı listesi. Kod bilmeden düzenlenir: her yayıncı için ad, foto (images/yayinci/ klasörüne koyulan resim, boşsa baş harfi görünür), canli (true = şu an yayında, en başa çıkar) ve kanallar (platform: youtube / kick / tiktok / twitch / instagram, url: kanal linki). basvuruUrl boşsa başvuru linki WhatsApp topluluğuna gider.",
+  "_aciklama": "Yayıncı listesi. Her yayıncı için foto (images/yayinci/ klasörüne koyulan resim, boşsa baş harf), canli (true = şu an yayında, en başa çıkar) ve kanallar: platform (youtube / kick / tiktok / twitch / instagram), url (kanal linki), ad (isteğe bağlı; boşsa linkten alınır, ör. tiktok.com/@isim -> @isim). Kartta yalnız 'TikTok: isim' satırları görünür. basvuruUrl boşsa başvuru linki WhatsApp topluluğuna gider.",
   "basvuruUrl": "",
   "yayincilar": []
 }

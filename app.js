@@ -60,19 +60,28 @@
     twitch: { n: "Twitch", c: "#a970ff" }, instagram: { n: "Instagram", c: "#e1306c" }
   };
   var stList = [], stPf = "", stSort = "live";
-  function stName(x) { return String(x.ad || "").trim(); }
+  // kanal adı (kullanıcı 2026-11-27: kartta yayıncı adı yerine "TikTok: <kanal adı>"): kanallar[].ad, yoksa linkten (@isim / son parça)
+  function stHandle(k) {
+    var a = String(k.ad || "").trim();
+    if (a) return a;
+    var u = String(k.url || "").replace(/[?#].*$/, "").replace(/\/+$/, "");
+    var m = u.match(/@[^\/]+/);
+    return m ? m[0] : u.split("/").pop();
+  }
+  function stName(x) { var ch = stChans(x); return String(x.ad || (ch[0] ? stHandle(ch[0]) : "")).trim(); }
   function stChans(x) { return (x.kanallar || []).filter(function (k) { return k && k.url && ST_PF[String(k.platform || "").toLowerCase()]; }); }
   function stRender() {
     var q = ($("st-q").value || "").trim().toLocaleLowerCase("tr-TR");
     var list = stList.filter(function (x) {
-      return (!q || stName(x).toLocaleLowerCase("tr-TR").indexOf(q) >= 0) &&
+      var hay = (stName(x) + " " + stChans(x).map(stHandle).join(" ")).toLocaleLowerCase("tr-TR");
+      return (!q || hay.indexOf(q) >= 0) &&
         (!stPf || stChans(x).some(function (k) { return k.platform.toLowerCase() === stPf; }));
     });
     list.sort(function (a, b) {
       if (stSort === "live" && !!a.canli !== !!b.canli) return a.canli ? -1 : 1;
       return stName(a).localeCompare(stName(b), "tr-TR");
     });
-    $("st-count").textContent = stList.length ? list.length + " yayıncı" : "";
+    $("st-count").textContent = "";
     if (!list.length) {
       $("st-grid").innerHTML = "<p class='st-empty'>" + (stList.length ? "Aramana uygun yayıncı yok." : "Yakında burada ANTIGON yayıncıları olacak. İlk sen ol!") + "</p>";
       return;
@@ -81,13 +90,12 @@
       var ch = stChans(x), nm = stName(x);
       var av = x.foto ? "<img src='" + esc(x.foto) + "' alt='' loading='lazy'>" : "<span>" + esc(nm.charAt(0).toLocaleUpperCase("tr-TR")) + "</span>";
       var first = ch[0] ? ch[0].url : "";
-      return "<div class='card st-card" + (x.canli ? " live" : "") + "'>" +
-        "<a class='st-top'" + (first ? " href='" + esc(first) + "' target='_blank' rel='noopener'" : "") + ">" +
-        "<div class='st-av'>" + av + (x.canli ? "<i class='st-live'>CANLI</i>" : "") + "</div>" +
-        "<div class='st-nm'><b>" + esc(nm) + "</b><small>" + ch.length + " kanal</small></div></a>" +
-        "<div class='st-ch'>" + ch.map(function (k) {
+      // yalnız kanallar: "TikTok: isim", "Kick: isim" (yayıncı adı ve kanal sayısı yazmaz)
+      return "<div class='card st-card st-row" + (x.canli ? " live" : "") + "'>" +
+        "<a class='st-av'" + (first ? " href='" + esc(first) + "' target='_blank' rel='noopener'" : "") + ">" + av + (x.canli ? "<i class='st-live'>CANLI</i>" : "") + "</a>" +
+        "<div class='st-ch st-list'>" + ch.map(function (k) {
           var pf = ST_PF[k.platform.toLowerCase()];
-          return "<a href='" + esc(k.url) + "' target='_blank' rel='noopener' style='--pc:" + pf.c + "'><i></i>" + pf.n + "</a>";
+          return "<a href='" + esc(k.url) + "' target='_blank' rel='noopener' style='--pc:" + pf.c + "'><i></i><b>" + pf.n + ":</b> " + esc(stHandle(k)) + "</a>";
         }).join("") + "</div></div>";
     }).join("");
   }
@@ -119,7 +127,8 @@
   }).catch(function () { stList = []; $("st-apply").parentNode.hidden = !C.whatsappUrl; if (C.whatsappUrl) $("st-apply").href = C.whatsappUrl; stChips(); stRender(); });
 
   // galeri + büyütme
-  $("gallery").innerHTML = (C.gallery || []).map(function (g) {
+  // 2026-12-04: galeri bölümü kaldırıldı (eski görseller); geri gelirse #gallery yeter
+  if ($("gallery")) $("gallery").innerHTML = (C.gallery || []).map(function (g) {
     return "<figure data-src='" + esc(g.image) + "' style=\"background-image:url('" + esc(g.image) + "')\"><figcaption>" + esc(g.title) + "</figcaption></figure>";
   }).join("");
   var lb = $("lightbox");

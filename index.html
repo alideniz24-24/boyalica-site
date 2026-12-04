@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261204">
+<link rel="stylesheet" href="style.css?v=20261204b">
 </head>
 <body>
 
@@ -192,9 +192,9 @@
 <main id="home">
   <section class="sec" id="haberler">
     <div class="sec-head"><span class="num">01</span><span class="line"></span></div>
-    <h2>Haberler</h2>
+    <button class="fold" id="news-fold" type="button" aria-expanded="false" aria-controls="news-box"><h2>Haberler</h2><span class="fold-b">Göster <i>▾</i></span></button>
     <p class="sub">En son gelişmeler ve güncellemeler</p>
-    <div class="news" id="news"></div>
+    <div class="fold-box" id="news-box" hidden><div class="news" id="news"></div></div>
   </section>
 
   <section class="sec" id="takvim">
@@ -457,7 +457,7 @@
 
 <a class="wa-fab" data-link="whatsappUrl" aria-label="WhatsApp destek">💬<span>Destek</span></a>
 <script src="config.js?v=20261106"></script>
-<script src="app.js?v=20261127"></script>
-<script src="portal.js?v=20261204"></script>
+<script src="app.js?v=20261204b"></script>
+<script src="portal.js?v=20261204b"></script>
 </body>
 </html>

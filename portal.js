@@ -169,4 +169,13 @@
     });
   }
   if ($("dr-list")) loadDrops();
+
+  // haberler: açılır-kapanır, ilk açılışta kapalı (kullanıcı 2026-12-04)
+  var nf = $("news-fold");
+  if (nf) nf.onclick = function () {
+    var box = $("news-box"), open = box.hidden;
+    box.hidden = !open;
+    nf.setAttribute("aria-expanded", open ? "true" : "false");
+    nf.querySelector(".fold-b").innerHTML = (open ? "Gizle" : "Göster") + " <i>" + (open ? "▴" : "▾") + "</i>";
+  };
 })();

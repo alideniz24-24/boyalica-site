@@ -42,8 +42,9 @@
 
   // haberler + duyurular: news.json (oyundaki launcher da okur)
   function renderNews(N) {
+  // 2026-12-04 kullanıcı: sitede yalnız en son haber (açılış), bölüm açılır-kapanır ve kapalı başlar
   // sitede son 3 haber (kullanıcı 2026-11-27: haberler çok yer kaplıyordu; oyun launcher'ı news.json'un tamamını okur)
-  $("news").innerHTML = (N.news || []).slice(0, 3).map(function (n) {
+  $("news").innerHTML = (N.news || []).slice(0, 1).map(function (n) {
     return "<article class='card news-item'><div class='img' style=\"background-image:url('" + esc(n.image) + "')\"><span class='tag'>" + esc(n.tag) + "</span></div>" +
       "<div class='body'><span class='date'>" + esc(n.date) + "</span><h3>" + esc(n.title) + "</h3><p>" + esc(n.text) + "</p></div></article>";
   }).join("");

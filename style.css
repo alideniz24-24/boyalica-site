@@ -588,3 +588,10 @@ table.upg td.o { color: #ffad5c; font-weight: 700; } table.upg td.r { color: #ff
   .wa-fab span { display: none; }
 }
 @media (max-width: 600px) { .rh-tabs button { font-size: 12px; padding: 9px 4px; } }
+/* haberler açılır-kapanır (2026-12-04) */
+.fold { display: flex; align-items: center; gap: 16px; width: 100%; background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; text-align: left; }
+.fold-b { margin-left: auto; flex: none; font-size: 13px; font-weight: 700; color: var(--gold); border: 1px solid var(--gold); border-radius: 9px; padding: 7px 14px; transition: background .2s, color .2s; }
+.fold-b i { font-style: normal; }
+.fold:hover .fold-b { background: var(--gold); color: #140e00; }
+.fold-box[hidden] { display: none; }
+#haberler .news { grid-template-columns: minmax(0, 560px); }
